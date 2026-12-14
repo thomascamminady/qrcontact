@@ -14,7 +14,7 @@
         <!-- QR Code Library -->
         <script
             type="text/javascript"
-            src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"
+            src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"
         ></script>
         <!-- HTML2Canvas -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -42,49 +42,87 @@
                         <h2>
                             <i class="fa-solid fa-user"></i> Contact Details
                         </h2>
+                        <div class="toolbar">
+                            <label class="btn small secondary" for="vcfImport">
+                                <i class="fa-solid fa-file-import"></i> Import
+                                .vcf
+                            </label>
+                            <input
+                                type="file"
+                                id="vcfImport"
+                                accept=".vcf,.vcard,text/vcard,text/x-vcard"
+                                hidden
+                            />
+                            <button
+                                type="button"
+                                id="clearBtn"
+                                class="btn small secondary"
+                            >
+                                <i class="fa-solid fa-eraser"></i> Clear
+                            </button>
+                        </div>
                         <div class="input-group">
                             <input
                                 type="text"
                                 id="firstName"
                                 placeholder="First Name"
+                                autocomplete="given-name"
                             />
                             <input
                                 type="text"
                                 id="lastName"
                                 placeholder="Last Name"
+                                autocomplete="family-name"
                             />
                         </div>
                         <input
                             type="text"
                             id="organization"
                             placeholder="Organization / Company"
+                            autocomplete="organization"
                         />
                         <input
                             type="text"
                             id="position"
                             placeholder="Job Title"
+                            autocomplete="organization-title"
                         />
-                        <div class="input-group">
+                        <div class="input-group three">
                             <input
                                 type="tel"
                                 id="phone"
                                 placeholder="Mobile Phone"
+                                autocomplete="tel"
                             />
                             <input
                                 type="tel"
                                 id="workPhone"
                                 placeholder="Work Phone"
                             />
+                            <input
+                                type="tel"
+                                id="homePhone"
+                                placeholder="Home Phone"
+                            />
                         </div>
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="Email Address"
-                        />
+                        <div class="input-group">
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Email Address"
+                                autocomplete="email"
+                            />
+                            <input
+                                type="email"
+                                id="email2"
+                                placeholder="Secondary Email"
+                            />
+                        </div>
                         <input
                             type="url"
                             id="website"
                             placeholder="Website (https://...)"
+                            autocomplete="url"
                         />
 
                         <div class="address-grid">
@@ -93,20 +131,50 @@
                                 id="street"
                                 placeholder="Street Address"
                                 class="full-width"
+                                autocomplete="street-address"
                             />
-                            <input type="text" id="city" placeholder="City" />
+                            <input
+                                type="text"
+                                id="city"
+                                placeholder="City"
+                                autocomplete="address-level2"
+                            />
                             <input
                                 type="text"
                                 id="zip"
                                 placeholder="Zip Code"
+                                autocomplete="postal-code"
+                            />
+                            <input
+                                type="text"
+                                id="region"
+                                placeholder="State / Region"
+                                autocomplete="address-level1"
                             />
                             <input
                                 type="text"
                                 id="country"
                                 placeholder="Country"
-                                class="full-width"
+                                autocomplete="country-name"
                             />
                         </div>
+                        <div class="input-group">
+                            <select id="addrType" aria-label="Address type">
+                                <option value="WORK">Work address</option>
+                                <option value="HOME">Home address</option>
+                            </select>
+                            <input
+                                type="date"
+                                id="birthday"
+                                aria-label="Birthday"
+                                title="Birthday"
+                            />
+                        </div>
+                        <textarea
+                            id="note"
+                            rows="2"
+                            placeholder="Note (optional)"
+                        ></textarea>
                     </div>
 
                     <!-- 2. Combined Settings (Display + Styling) -->
@@ -128,6 +196,49 @@
                             id="settingsContent"
                             class="settings-content collapsed"
                         >
+                            <!-- Scannability Subsection -->
+                            <div class="subsection">
+                                <h3 class="subsection-title">
+                                    Encoding & Scannability
+                                </h3>
+
+                                <div class="setting-row">
+                                    <label for="ecLevel">Error Correction</label>
+                                    <select id="ecLevel">
+                                        <option value="auto" selected>
+                                            Auto (M, or H with logo)
+                                        </option>
+                                        <option value="L">L – 7% recovery</option>
+                                        <option value="M">M – 15% recovery</option>
+                                        <option value="Q">Q – 25% recovery</option>
+                                        <option value="H">H – 30% recovery</option>
+                                    </select>
+                                </div>
+                                <p class="hint">
+                                    Higher levels survive damage, dirt or a logo
+                                    covering the code, but make the pattern denser
+                                    (harder to scan small or from far away).
+                                </p>
+
+                                <div class="setting-row">
+                                    <label for="quietZone"
+                                        >Quiet Zone
+                                        <span class="value" id="quietZoneValue"
+                                        ></span
+                                    ></label>
+                                    <input
+                                        type="range"
+                                        id="quietZone"
+                                        min="0"
+                                        max="40"
+                                        step="2"
+                                        value="12"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="divider"></div>
+
                             <!-- Display Options Subsection -->
                             <div class="subsection">
                                 <h3 class="subsection-title">Frame & Text</h3>
@@ -287,46 +398,129 @@
 
                             <!-- QR Styling Subsection -->
                             <div class="subsection">
-                                <h3 class="subsection-title">
-                                    Colors & Shapes
-                                </h3>
-
+                                <h3 class="subsection-title">Shapes</h3>
                                 <div class="setting-row">
-                                    <label>QR Color</label>
+                                    <label for="qrShape">QR Shape</label>
+                                    <select id="qrShape">
+                                        <option value="square">Square</option>
+                                        <option value="circle">Circle</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="dotStyle">Dot Style</label>
+                                    <select id="dotStyle">
+                                        <option value="square">Square</option>
+                                        <option value="dots">Dots</option>
+                                        <option value="rounded">Rounded</option>
+                                        <option value="extra-rounded">Extra Rounded</option>
+                                        <option value="classy">Classy</option>
+                                        <option value="classy-rounded">Classy Rounded</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="cornerSquareStyle">Eye Frame</label>
+                                    <select id="cornerSquareStyle">
+                                        <option value="square">Square</option>
+                                        <option value="extra-rounded">Extra Rounded</option>
+                                        <option value="rounded">Rounded</option>
+                                        <option value="dot">Circle</option>
+                                        <option value="classy">Classy</option>
+                                        <option value="classy-rounded">Classy Rounded</option>
+                                        <option value="dots">Dots</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="cornerDotStyle">Eye Center</label>
+                                    <select id="cornerDotStyle">
+                                        <option value="square">Square</option>
+                                        <option value="dot">Circle</option>
+                                        <option value="rounded">Rounded</option>
+                                        <option value="extra-rounded">Extra Rounded</option>
+                                        <option value="classy">Classy</option>
+                                        <option value="classy-rounded">Classy Rounded</option>
+                                        <option value="dots">Dots</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="bgRound"
+                                        >QR Background Rounding
+                                        <span class="value" id="bgRoundValue"></span
+                                    ></label>
                                     <input
-                                        type="color"
-                                        id="colorMain"
-                                        value="#333333"
+                                        type="range"
+                                        id="bgRound"
+                                        min="0"
+                                        max="0.5"
+                                        step="0.05"
+                                        value="0"
                                     />
                                 </div>
-
                                 <div class="setting-row">
-                                    <label>Background</label>
-                                    <div
-                                        style="
-                                            display: flex;
-                                            align-items: center;
-                                            gap: 0.5rem;
-                                        "
-                                    >
-                                        <label
-                                            for="bgTransparent"
-                                            style="
-                                                font-size: 0.8rem;
-                                                cursor: pointer;
-                                                user-select: none;
-                                            "
+                                    <label for="cardCorners">Card Corners</label>
+                                    <select id="cardCorners">
+                                        <option value="default">Frame default</option>
+                                        <option value="0px">Sharp</option>
+                                        <option value="12px">Rounded</option>
+                                        <option value="28px">Extra rounded</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="cardFont">Card Font</label>
+                                    <select id="cardFont">
+                                        <option value="default">Frame default</option>
+                                        <option value="system-ui, sans-serif">Sans</option>
+                                        <option value="Georgia, 'Times New Roman', serif">Serif</option>
+                                        <option value="ui-monospace, Menlo, Consolas, monospace">Mono</option>
+                                        <option value="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif">Rounded</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <div class="subsection">
+                                <h3 class="subsection-title">Colors & Logo</h3>
+                                <div class="setting-row">
+                                    <label for="colorMain">Dot Color</label>
+                                    <input type="color" id="colorMain" value="#333333" />
+                                </div>
+                                <div class="setting-row">
+                                    <label for="gradientType">Gradient</label>
+                                    <select id="gradientType">
+                                        <option value="none">None</option>
+                                        <option value="linear">Linear</option>
+                                        <option value="radial">Radial</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="colorGradient">Gradient End Color</label>
+                                    <input type="color" id="colorGradient" value="#2563eb" />
+                                </div>
+                                <div class="setting-row">
+                                    <label for="gradientRotation"
+                                        >Gradient Angle
+                                        <span class="value" id="gradientRotationValue"></span
+                                    ></label>
+                                    <input
+                                        type="range"
+                                        id="gradientRotation"
+                                        min="0"
+                                        max="360"
+                                        step="15"
+                                        value="45"
+                                    />
+                                </div>
+                                <div class="setting-row">
+                                    <label for="colorCorner">Eye Color</label>
+                                    <input type="color" id="colorCorner" value="#333333" />
+                                </div>
+                                <div class="setting-row">
+                                    <label for="colorBg">Background</label>
+                                    <div class="inline-controls">
+                                        <label for="bgTransparent" class="small-label"
                                             >Transparent</label
                                         >
-                                        <input
-                                            type="checkbox"
-                                            id="bgTransparent"
-                                            style="
-                                                width: auto;
-                                                margin: 0;
-                                                cursor: pointer;
-                                            "
-                                        />
+                                        <input type="checkbox" id="bgTransparent" />
                                         <input
                                             type="color"
                                             id="colorBg"
@@ -336,34 +530,41 @@
                                 </div>
 
                                 <div class="setting-row">
-                                    <label>Logo</label>
+                                    <label for="logoInput">Logo</label>
+                                    <div class="logo-controls">
+                                        <input
+                                            type="file"
+                                            id="logoInput"
+                                            accept="image/*"
+                                        />
+                                        <button
+                                            type="button"
+                                            id="logoRemove"
+                                            class="icon-btn"
+                                            title="Remove logo"
+                                            aria-label="Remove logo"
+                                        >
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-row">
+                                    <label for="logoSize"
+                                        >Logo Size
+                                        <span class="value" id="logoSizeValue"
+                                        ></span
+                                    ></label>
                                     <input
-                                        type="file"
-                                        id="logoInput"
-                                        accept="image/*"
+                                        type="range"
+                                        id="logoSize"
+                                        min="0.15"
+                                        max="0.5"
+                                        step="0.05"
+                                        value="0.35"
                                     />
                                 </div>
 
-                                <div class="setting-row">
-                                    <label>Dot Style</label>
-                                    <select id="dotStyle">
-                                        <option value="square">Square</option>
-                                        <option value="dots">Dots</option>
-                                        <option value="rounded">Rounded</option>
-                                        <option value="classy">Classy</option>
-                                    </select>
-                                </div>
-
-                                <div class="setting-row">
-                                    <label>Corner Style</label>
-                                    <select id="cornerStyle">
-                                        <option value="square">Square</option>
-                                        <option value="dot">Dot</option>
-                                        <option value="extra-rounded">
-                                            Extra Rounded
-                                        </option>
-                                    </select>
-                                </div>
                             </div>
 
                             <div class="divider"></div>
@@ -411,14 +612,19 @@
                             </div>
                         </div>
 
+                        <div id="qrStatus" class="qr-status" aria-live="polite"></div>
+
                         <div class="actions">
                             <button id="downloadBtn" class="btn secondary">
-                                <i class="fa-solid fa-download"></i> Download
-                                Image
+                                <i class="fa-solid fa-image"></i> Card (PNG)
+                            </button>
+                            <button id="downloadSvgBtn" class="btn secondary">
+                                <i class="fa-solid fa-vector-square"></i> QR only
+                                (SVG)
                             </button>
                             <button id="downloadVcfBtn" class="btn secondary">
-                                <i class="fa-solid fa-file-export"></i> Download
-                                VCF
+                                <i class="fa-solid fa-file-export"></i> Contact
+                                (VCF)
                             </button>
                             <button id="printBtn" class="btn secondary">
                                 <i class="fa-solid fa-print"></i> Print
@@ -426,7 +632,8 @@
                             <a
                                 href="https://www.buymeacoffee.com/io0f8O4uJO"
                                 target="_blank"
-                                class="btn bmc"
+                                rel="noopener"
+                                class="btn bmc full-width"
                             >
                                 <i class="fa-solid fa-mug-hot"></i> Buy me a
                                 coffee
@@ -438,7 +645,7 @@
 
             <footer>
                 <p>
-                    &copy; 2025
+                    &copy; <span id="year">2025</span>
                     <a href="https://www.camminady.dev" target="_blank"
                         >Thomas Camminady</a
                     >. Open Source (<a
