@@ -478,7 +478,75 @@
                                         <option value="Georgia, 'Times New Roman', serif">Serif</option>
                                         <option value="ui-monospace, Menlo, Consolas, monospace">Mono</option>
                                         <option value="ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif">Rounded</option>
+                                        <option value="'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif">Condensed</option>
+                                        <option value="Impact, 'Arial Black', 'Helvetica Neue', sans-serif">Bold Display</option>
+                                        <option value="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive">Handwritten</option>
                                     </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="titleScale"
+                                        >Title Size
+                                        <span class="value" id="titleScaleValue"></span
+                                    ></label>
+                                    <input
+                                        type="range"
+                                        id="titleScale"
+                                        min="0.5"
+                                        max="2"
+                                        step="0.05"
+                                        value="1"
+                                    />
+                                </div>
+                                <div class="setting-row">
+                                    <label for="nameScale"
+                                        >Name Size
+                                        <span class="value" id="nameScaleValue"></span
+                                    ></label>
+                                    <input
+                                        type="range"
+                                        id="nameScale"
+                                        min="0.5"
+                                        max="2"
+                                        step="0.05"
+                                        value="1"
+                                    />
+                                </div>
+                                <div class="setting-row">
+                                    <label for="textWeight">Text Weight</label>
+                                    <select id="textWeight">
+                                        <option value="default">Frame default</option>
+                                        <option value="400">Regular</option>
+                                        <option value="600">Semi-bold</option>
+                                        <option value="700">Bold</option>
+                                        <option value="900">Black</option>
+                                    </select>
+                                </div>
+                                <div class="setting-row">
+                                    <label>Text Style</label>
+                                    <div class="inline-controls">
+                                        <input type="checkbox" id="textItalic" />
+                                        <label for="textItalic" class="small-label"
+                                            ><i>Italic</i></label
+                                        >
+                                        <input type="checkbox" id="textUpper" />
+                                        <label for="textUpper" class="small-label"
+                                            >UPPERCASE</label
+                                        >
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <label for="textColor">Text Color</label>
+                                    <div class="inline-controls">
+                                        <input type="checkbox" id="textColorOn" />
+                                        <label for="textColorOn" class="small-label"
+                                            >Custom</label
+                                        >
+                                        <input
+                                            type="color"
+                                            id="textColor"
+                                            value="#1f2937"
+                                        />
+                                    </div>
                                 </div>
                             </div>
 

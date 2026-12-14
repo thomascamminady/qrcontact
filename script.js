@@ -44,6 +44,13 @@ const SETTING_FIELDS = [
     "bgRound",
     "cardCorners",
     "cardFont",
+    "titleScale",
+    "nameScale",
+    "textWeight",
+    "textItalic",
+    "textUpper",
+    "textColorOn",
+    "textColor",
     "colorMain",
     "gradientType",
     "colorGradient",
@@ -529,7 +536,38 @@ function applyCardStyle() {
     card.querySelectorAll("h3, p, div").forEach((el) => {
         el.style.fontFamily = font === "default" ? "" : "inherit";
     });
+
+    // Weight, style, case and color for the title and name. Color uses
+    // !important because some frames (e.g. Terminal) force their own color.
+    const weight = $("textWeight").value;
+    const colorOn = $("textColorOn").checked;
+    $("textColor").disabled = !colorOn;
+    $("textColor").style.opacity = colorOn ? "1" : "0.5";
+    for (const el of [$("previewCTA"), $("previewNameText")]) {
+        el.style.fontWeight = weight === "default" ? "" : weight;
+        el.style.fontStyle = $("textItalic").checked ? "italic" : "";
+        el.style.textTransform = $("textUpper").checked ? "uppercase" : "";
+        if (colorOn) el.style.setProperty("color", $("textColor").value, "important");
+        else el.style.removeProperty("color");
+    }
+
+    // Scale relative to the active frame's own size: reset, measure, scale.
+    const scales = [
+        ["previewCTA", "titleScale"],
+        ["previewNameText", "nameScale"],
+    ];
+    for (const [target, control] of scales) {
+        const el = $(target);
+        const factor = parseFloat($(control).value) || 1;
+        $(`${control}Value`).textContent = `${Math.round(factor * 100)}%`;
+        el.style.fontSize = "";
+        if (factor !== 1) {
+            const base = parseFloat(getComputedStyle(el).fontSize);
+            el.style.fontSize = `${(base * factor).toFixed(1)}px`;
+        }
+    }
 }
+
 
 function fileBaseName() {
     const name = [val("firstName"), val("lastName")].filter(Boolean).join("-") ||
